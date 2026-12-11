@@ -11,7 +11,7 @@ name: excalidraw
 
 services:
   excalidraw-frontend:
-    image: excalidraw-frontend:2026.12.11
+    image: excalidraw-frontend:2026.12.11-nocloud
     build:
       context: ..
       dockerfile: Dockerfile
