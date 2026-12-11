@@ -1,3 +1,4 @@
+import fs from "fs";
 import path from "path";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
@@ -13,6 +14,31 @@ import { APP_ROUTES } from "./app_routes";
 import { MERMAID_CHUNKS_LIST_NAME } from "./data/cacheMermaidChunks";
 
 import type { Plugin, Rollup } from "vite";
+
+/**
+ * Self-host: the build doesn't emit the Assistant UI font under `fonts/`
+ * (upstream loads it from its CDN), so ship it with the app.
+ */
+const selfHostAssistantFontPlugin = (): Plugin => ({
+  name: "selfHostAssistantFont",
+  apply: "build",
+  generateBundle() {
+    for (const weight of ["Regular", "Medium", "SemiBold", "Bold"]) {
+      const fileName = `Assistant-${weight}.woff2`;
+      this.emitFile({
+        type: "asset",
+        fileName: `fonts/Assistant/${fileName}`,
+        source: fs.readFileSync(
+          path.resolve(
+            __dirname,
+            "../packages/excalidraw/fonts/Assistant",
+            fileName,
+          ),
+        ),
+      });
+    }
+  },
+});
 
 /**
  * Collects into `lazyChunkFileNames` the chunks reachable only via a dynamic
@@ -224,6 +250,7 @@ export default defineConfig(({ mode }) => {
         generateRobotsTxt: false,
       }),
       woff2BrowserPlugin(),
+      selfHostAssistantFontPlugin(),
       lazyChunksPlugin(
         /[\\/]node_modules[\\/]@excalidraw[\\/]mermaid-to-excalidraw[\\/]/,
         mermaidChunkFileNames,
