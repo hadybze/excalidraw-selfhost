@@ -22,9 +22,9 @@ import type {
   DataURL,
 } from "@excalidraw/excalidraw/types";
 
-import { getSyncableElements } from ".";
+import { getSyncableElements } from "./syncable";
 
-import type { SyncableExcalidrawElement } from ".";
+import type { SyncableExcalidrawElement } from "./syncable";
 import type Portal from "../collab/Portal";
 import type { Socket } from "socket.io-client";
 

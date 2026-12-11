@@ -8,9 +8,11 @@ import { API } from "@excalidraw/excalidraw/tests/helpers/api";
 import { act, render, waitFor } from "@excalidraw/excalidraw/tests/test-utils";
 import { vi } from "vitest";
 
-import { StoreIncrement } from "@excalidraw/element";
-
-import type { DurableIncrement, EphemeralIncrement } from "@excalidraw/element";
+import {
+  StoreIncrement,
+  type DurableIncrement,
+  type EphemeralIncrement,
+} from "@excalidraw/history";
 
 import ExcalidrawApp from "../App";
 
@@ -27,25 +29,25 @@ Object.defineProperty(window, "crypto", {
   },
 });
 
-vi.mock("../../excalidraw-app/data/firebase.ts", () => {
-  const loadFromFirebase = async () => null;
-  const saveToFirebase = () => {};
-  const isSavedToFirebase = () => true;
-  const loadFilesFromFirebase = async () => ({
+vi.mock("../../excalidraw-app/data/httpStorage.ts", () => {
+  const loadFromHttpStorage = async () => null;
+  const saveToHttpStorage = () => {};
+  const isSavedToHttpStorage = () => true;
+  const loadFilesFromHttpStorage = async () => ({
     loadedFiles: [],
     erroredFiles: [],
   });
-  const saveFilesToFirebase = async () => ({
+  const saveFilesToHttpStorage = async () => ({
     savedFiles: new Map(),
     erroredFiles: new Map(),
   });
 
   return {
-    loadFromFirebase,
-    saveToFirebase,
-    isSavedToFirebase,
-    loadFilesFromFirebase,
-    saveFilesToFirebase,
+    loadFromHttpStorage,
+    saveToHttpStorage,
+    isSavedToHttpStorage,
+    loadFilesFromHttpStorage,
+    saveFilesToHttpStorage,
   };
 });
 

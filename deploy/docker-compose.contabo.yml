@@ -11,7 +11,7 @@ name: excalidraw
 
 services:
   excalidraw-frontend:
-    image: excalidraw-frontend:2026.11.25-nginx
+    image: excalidraw-frontend:2026.12.11
     build:
       context: ..
       dockerfile: Dockerfile
@@ -76,7 +76,7 @@ services:
         condition: service_healthy
 
   excalidraw-redis:
-    image: redis:8.10.3-alpine@sha256:71885d8cc6e42f2bc0aa2eb853bfc4be200b5108a46ac50e117ae1df0531fb80
+    image: redis:8.10.5-alpine@sha256:09879bce7c5183b5d6bc660e91454a1ac741783a3c71753f1dfd6e21253a756f
     container_name: excalidraw-redis
     # noeviction (the default): when full, writes fail instead of drawings being dropped
     command: redis-server --appendonly yes --maxmemory 200mb --maxmemory-policy noeviction
