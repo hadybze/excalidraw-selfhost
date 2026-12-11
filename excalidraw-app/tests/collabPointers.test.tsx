@@ -43,12 +43,12 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("../../excalidraw-app/data/firebase.ts", () => ({
-  loadFromFirebase: async () => null,
-  saveToFirebase: async () => null,
-  isSavedToFirebase: () => true,
-  loadFilesFromFirebase: async () => ({ loadedFiles: [], erroredFiles: [] }),
-  saveFilesToFirebase: async () => ({
+vi.mock("../../excalidraw-app/data/httpStorage.ts", () => ({
+  loadFromHttpStorage: async () => null,
+  saveToHttpStorage: async () => null,
+  isSavedToHttpStorage: () => true,
+  loadFilesFromHttpStorage: async () => ({ loadedFiles: [], erroredFiles: [] }),
+  saveFilesToHttpStorage: async () => ({
     savedFiles: new Map(),
     erroredFiles: new Map(),
   }),

@@ -315,7 +315,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
     this.queueBroadcastAllElements.cancel();
     this.loadImageFiles.cancel();
     // save what changed since the last save while the room is still known
-    this.queueSaveToFirebase.flush();
+    this.queueSaveToHttpStorage.flush();
     this.destroySocketClient({ isUnload: true });
   }
 
@@ -885,7 +885,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
     }
 
     try {
-      const elements = await loadFromFirebase(roomId, roomKey, socket);
+      const elements = await loadFromHttpStorage(roomId, roomKey, socket);
       // the room may have been left while loading
       if (!elements || this.portal.socket !== socket) {
         return;
@@ -896,7 +896,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
         ),
       );
       // what changed here while disconnected isn't in storage yet
-      this.queueSaveToFirebase();
+      this.queueSaveToHttpStorage();
     } catch (error: any) {
       // not fatal: the next save, or the next full scene update from a
       // collaborator, brings this client up to date

@@ -29,16 +29,16 @@ const mocks = vi.hoisted(() => {
     connect: vi.fn(() => socket),
     trigger: (event: string, ...args: unknown[]) =>
       handlers.get(event)?.forEach((handler) => handler(...args)),
-    saveToFirebase: vi.fn(),
+    saveToHttpStorage: vi.fn(),
   };
 });
 
-vi.mock("../../excalidraw-app/data/firebase.ts", () => ({
-  loadFromFirebase: async () => null,
-  saveToFirebase: mocks.saveToFirebase,
-  isSavedToFirebase: () => true,
-  loadFilesFromFirebase: async () => ({ loadedFiles: [], erroredFiles: [] }),
-  saveFilesToFirebase: async () => ({
+vi.mock("../../excalidraw-app/data/httpStorage.ts", () => ({
+  loadFromHttpStorage: async () => null,
+  saveToHttpStorage: mocks.saveToHttpStorage,
+  isSavedToHttpStorage: () => true,
+  loadFilesFromHttpStorage: async () => ({ loadedFiles: [], erroredFiles: [] }),
+  saveFilesToHttpStorage: async () => ({
     savedFiles: new Map(),
     erroredFiles: new Map(),
   }),
@@ -73,8 +73,8 @@ describe("collaboration when unmounted", () => {
     mocks.handlers.clear();
     mocks.socket.close.mockClear();
     mocks.connect.mockClear();
-    mocks.saveToFirebase.mockReset();
-    mocks.saveToFirebase.mockResolvedValue(null);
+    mocks.saveToHttpStorage.mockReset();
+    mocks.saveToHttpStorage.mockResolvedValue(null);
   });
 
   it("closes its connection", async () => {
@@ -91,7 +91,7 @@ describe("collaboration when unmounted", () => {
     await joinRoom();
 
     const saves: { roomId: string | null; ids: string[] }[] = [];
-    mocks.saveToFirebase.mockImplementation(
+    mocks.saveToHttpStorage.mockImplementation(
       async (portal: { roomId: string | null }, elements: { id: string }[]) => {
         saves.push({
           roomId: portal.roomId,
