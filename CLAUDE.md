@@ -64,12 +64,12 @@ See `.env.development` and `.env.production` for values. Never commit `.env` fil
 ## Development commands
 
 ```bash
-yarn install
-yarn start              # excalidraw-app dev server
-yarn test               # run app tests
-yarn test:update        # update snapshots
-yarn test:typecheck     # TypeScript check
-yarn fix                # lint + format auto-fix
+pnpm install
+pnpm start              # excalidraw-app dev server
+pnpm test               # run app tests
+pnpm test:update        # update snapshots
+pnpm test:typecheck     # TypeScript check
+pnpm fix                # lint + format auto-fix
 ```
 
 ## Upstream-merge gotchas
